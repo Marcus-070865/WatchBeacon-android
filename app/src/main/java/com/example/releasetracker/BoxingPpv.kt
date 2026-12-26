@@ -88,7 +88,7 @@ object BoxingRepository {
                 val parts = ev.ukTime.take(5).split(":")
                 val h = parts.getOrNull(0)?.toIntOrNull() ?: 22
                 val m = parts.getOrNull(1)?.toIntOrNull() ?: 0
-                LocalDate.parse(ev.date).atTime(h, m)
+                LocalDate.parse(ev.date).atTime(h, m).minusMinutes(15)
             }.atZone(ZoneId.of("Europe/London")).toInstant().toEpochMilli()
         }.getOrElse { System.currentTimeMillis() }
         val intent = Intent(Intent.ACTION_INSERT).apply {
@@ -98,6 +98,7 @@ object BoxingRepository {
             putExtra(CalendarContract.Events.EVENT_LOCATION, ev.venue)
             putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startMs)
             putExtra(CalendarContract.EXTRA_EVENT_END_TIME, startMs + 3 * 3600 * 1000L)
+            putExtra(CalendarContract.Events.HAS_ALARM, true)
         }
         c.startActivity(intent)
     }
