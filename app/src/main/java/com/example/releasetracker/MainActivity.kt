@@ -535,9 +535,10 @@ fun MediaDetailsSheet(item: MediaItem, apiKey: String, isSaved: Boolean, onToggl
 fun MediaReleaseCard(item: MediaItem, showAllFormats: Boolean = false, isSaved: Boolean = false, onToggleSave: () -> Unit = {}, onAddCalendar: () -> Unit = {}, onShare: () -> Unit = {}, onOpenDetails: () -> Unit = {}) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().clickable { onOpenDetails() }) {
         Row(modifier = Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            var imgFailed by remember(item.id, item.fullPosterUrl) { mutableStateOf(false) }
-            if (item.fullPosterUrl != null && !imgFailed) {
-                AsyncImage(model = rememberResolvedPosterUrl(title = item.title, initialUrl = item.fullPosterUrl),
+            val resolvedUrl = rememberResolvedPosterUrl(title = item.displayTitle, initialUrl = item.fullPosterUrl)
+            var imgFailed by remember(item.id, resolvedUrl) { mutableStateOf(false) }
+            if (resolvedUrl != null && !imgFailed) {
+                AsyncImage(model = resolvedUrl,
                     contentDescription = item.displayTitle,
                     contentScale = ContentScale.Crop,
                     onError = { imgFailed = true },
