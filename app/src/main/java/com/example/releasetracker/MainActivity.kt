@@ -596,7 +596,7 @@ fun MediaReleaseCard(item: MediaItem, showAllFormats: Boolean = false, isSaved: 
 private fun rememberResolvedPosterUrl(title: String?, initialUrl: String?): String? {
     var resolved by remember(title, initialUrl) { mutableStateOf(initialUrl) }
     LaunchedEffect(title, initialUrl) {
-        if (resolved.isNullOrBlank() && title.isNotBlank()) {
+        if (resolved.isNullOrBlank() && title?.isNotBlank() == true) {
             val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching {
                     val q = java.net.URLEncoder.encode(title, "UTF-8")
