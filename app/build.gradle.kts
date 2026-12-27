@@ -9,8 +9,8 @@ android {
         applicationId = "com.example.releasetracker"
         minSdk = 26
         targetSdk = 35
-        versionCode = 29
-        versionName = "1.4"
+        versionCode = 30
+        versionName = "1.5"
         buildConfigField("String", "TMDB_API_KEY", "\"${System.getenv("TMDB_API_KEY") ?: ""}\"")
     }
     flavorDimensions += "store"

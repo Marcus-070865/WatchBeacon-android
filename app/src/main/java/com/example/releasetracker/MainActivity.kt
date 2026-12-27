@@ -537,8 +537,7 @@ fun MediaReleaseCard(item: MediaItem, showAllFormats: Boolean = false, isSaved: 
         Row(modifier = Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
             var imgFailed by remember(item.id, item.fullPosterUrl) { mutableStateOf(false) }
             if (item.fullPosterUrl != null && !imgFailed) {
-                AsyncImage(
-                    model = item.fullPosterUrl,
+                AsyncImage(model = rememberResolvedPosterUrl(title = item.title, initialUrl = item.fullPosterUrl),
                     contentDescription = item.displayTitle,
                     contentScale = ContentScale.Crop,
                     onError = { imgFailed = true },
@@ -590,4 +589,25 @@ fun MediaReleaseCard(item: MediaItem, showAllFormats: Boolean = false, isSaved: 
             }
         }
     }
+}
+
+@Composable
+private fun rememberResolvedPosterUrl(title: String, initialUrl: String?): String? {
+    var resolved by remember(title, initialUrl) { mutableStateOf(initialUrl) }
+    LaunchedEffect(title, initialUrl) {
+        if (resolved.isNullOrBlank() && title.isNotBlank()) {
+            val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching {
+                    val q = java.net.URLEncoder.encode(title, "UTF-8")
+                    val u = "https://itunes.apple." + "com/search?term=$q&limit=1"
+                    val conn = (java.net.URL(u).openConnection() as java.net.HttpURLConnection).apply { connectTimeout = 5000; readTimeout = 5000 }
+                    val json = org.json.JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
+                    val art = json.optJSONArray("results")?.optJSONObject(0)?.optString("artworkUrl100", "") ?: ""
+                    if (art.isNotBlank()) art.replace("100x100bb", "600x600bb") else null
+                }.getOrNull()
+            }
+            if (!found.isNullOrBlank()) resolved = found
+        }
+    }
+    return resolved
 }
