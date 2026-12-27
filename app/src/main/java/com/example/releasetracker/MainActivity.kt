@@ -303,7 +303,7 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface, titleContentColor = Color.White),
                 title = {
-                    if (isSearchActive) OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, placeholder = { Text("Search movies & TV...") }, singleLine = true, modifier = Modifier.fillMaxWidth().onFocusChanged { isFocused = it.isFocused }.focusable())
+                    if (isSearchActive) OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, placeholder = { Text("Search movies & TV...") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     else Row(verticalAlignment = Alignment.CenterVertically) { Text("WatchBeacon", modifier = Modifier.combinedClickable(onClick = {}, onLongClick = { lockedFeature = "Owner Unlock" }), fontWeight = FontWeight.Bold); Spacer(Modifier.width(6.dp)); Text("v${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                         if (TrialManager.isUnlocked(context)) {
                             Spacer(Modifier.width(6.dp))
