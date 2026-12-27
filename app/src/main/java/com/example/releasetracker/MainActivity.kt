@@ -80,7 +80,7 @@ suspend fun fetchDvdReleaseDatesSite(title: String, year: String?): Pair<String?
         val slug = title.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
         var movieUrl: String? = null
 
-        for (searchUrl in listOf("$base/search.php?q=${URLEncoder.encode(title, "UTF-8")}", "$ddg${URLEncoder.encode("site:https://dvdsreleasedates.com $title", "UTF-8")}")) {
+        for (searchUrl in listOf("$base/search.php?q=${URLEncoder.encode(title.orEmpty(), "UTF-8")}", "$ddg${URLEncoder.encode("site:https://dvdsreleasedates.com $title", "UTF-8")}")) {
             try {
                 val c = (URL(searchUrl).openConnection() as HttpURLConnection).apply {
                     setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36")
@@ -599,7 +599,7 @@ private fun rememberResolvedPosterUrl(title: String?, initialUrl: String?): Stri
         if (resolved.isNullOrBlank() && title?.isNotBlank() == true) {
             val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching {
-                    val q = java.net.URLEncoder.encode(title, "UTF-8")
+                    val q = java.net.URLEncoder.encode(title.orEmpty(), "UTF-8")
                     val u = "https://itunes.apple." + "com/search?term=$q&limit=1"
                     val conn = (java.net.URL(u).openConnection() as java.net.HttpURLConnection).apply { connectTimeout = 5000; readTimeout = 5000 }
                     val json = org.json.JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
