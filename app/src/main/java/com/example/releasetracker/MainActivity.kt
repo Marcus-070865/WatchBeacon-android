@@ -341,7 +341,7 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
                                         selectedMonth = nowYm
                                     } else if (itemsList.isNotEmpty()) {
                                         val today = LocalDate.now().toString()
-                                        val i = itemsList.indexOfFirst { it.rawSortDate >= today }.coerceAtLeast(0)
+                                        val i = 0
                                         scope.launch { listState.animateScrollToItem(i) }
                                     }
                                 },
@@ -387,7 +387,12 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
                     }
                 }
             } else {
-            val active = if (selectedTab == 4 && !isSearchActive) watchlist.sortedBy { it.rawSortDate } else itemsList
+            val todayIsoGlobal = LocalDate.now().toString()
+            val active = when {
+                selectedTab == 4 && !isSearchActive -> watchlist.sortedBy { it.rawSortDate }
+                !isSearchActive && selectedMonth == YearMonth.now() -> itemsList.filter { it.rawSortDate >= todayIsoGlobal }.ifEmpty { itemsList }
+                else -> itemsList
+            }
                 LaunchedEffect(selectedTab, selectedMonth, active.size, isSearchActive) {
                     if (!isSearchActive && active.isNotEmpty()) {
                         val todayIso = LocalDate.now().toString()
