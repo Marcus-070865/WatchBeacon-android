@@ -1,23 +1,13 @@
 {
   "events": [
     {
-      "id": 8901,
-      "title": "RESULT: C\u00e9dric Doumb\u00e9 def. Jake Paul (KO R6)",
-      "undercard": "Chantelle Cameron def. Mikaela Mayer (UD 10) \u2022 Alistair Overeem def. Errol Zimmerman (TKO R5)",
-      "date": "2026-12-24",
+      "id": 8900,
+      "title": "RESULT: Anthony Joshua def. Tyson Fury (MD 12)",
+      "undercard": "WBA Super World Heavyweight Title (114-114, 116-112, 116-112) \u2022 Martin Bakole def. Deontay Wilder (KO R3)",
+      "date": "2026-12-11",
       "ukTime": "FINAL RESULT",
-      "venue": "Coca-Cola Arena, Dubai",
-      "broadcaster": "DAZN PPV",
-      "ppvPrice": "Completed"
-    },
-    {
-      "id": 8902,
-      "title": "RESULT: Jarrell Miller def. Tony Yoka (TKO R4)",
-      "undercard": "Theophilous Allotey def. Charlie Edwards (TKO 10) \u2022 Samuel Takyi def. Reece Bellotti (UD 10)",
-      "date": "2026-12-20",
-      "ukTime": "FINAL RESULT",
-      "venue": "Grand Arena, Accra",
-      "broadcaster": "DAZN",
+      "venue": "Principality Stadium, Cardiff",
+      "broadcaster": "Netflix",
       "ppvPrice": "Completed"
     },
     {
@@ -31,13 +21,23 @@
       "ppvPrice": "Completed"
     },
     {
-      "id": 8900,
-      "title": "RESULT: Anthony Joshua def. Tyson Fury (MD 12)",
-      "undercard": "WBA Super World Heavyweight Title (114-114, 116-112, 116-112) \u2022 Martin Bakole def. Deontay Wilder (KO R3)",
-      "date": "2026-12-11",
+      "id": 8902,
+      "title": "RESULT: Jarrell Miller def. Tony Yoka (TKO R4)",
+      "undercard": "Theophilous Allotey def. Charlie Edwards (TKO 10) \u2022 Samuel Takyi def. Reece Bellotti (UD 10)",
+      "date": "2026-12-20",
       "ukTime": "FINAL RESULT",
-      "venue": "Principality Stadium, Cardiff",
-      "broadcaster": "Netflix",
+      "venue": "Grand Arena, Accra",
+      "broadcaster": "DAZN",
+      "ppvPrice": "Completed"
+    },
+    {
+      "id": 8901,
+      "title": "RESULT: C\u00e9dric Doumb\u00e9 def. Jake Paul (KO R6)",
+      "undercard": "Chantelle Cameron def. Mikaela Mayer (UD 10) \u2022 Alistair Overeem def. Errol Zimmerman (TKO R5)",
+      "date": "2026-12-24",
+      "ukTime": "FINAL RESULT",
+      "venue": "Coca-Cola Arena, Dubai",
+      "broadcaster": "DAZN PPV",
       "ppvPrice": "Completed"
     },
     {
