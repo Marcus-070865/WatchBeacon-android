@@ -333,8 +333,20 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
                 if (selectedTab != 4 && selectedTab != 5) {
                     LazyRow(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(rollingMonths) { m -> FilterChip(selected = selectedMonth == m, onClick = { selectedMonth = m }, label = { Text(m.format(monthFmt)) }) }
-                        if (selectedMonth == YearMonth.now() && itemsList.isNotEmpty()) {
-                            item { AssistChip(onClick = { val today = LocalDate.now().toString(); val i = itemsList.indexOfFirst { it.rawSortDate >= today }.coerceAtLeast(0); scope.launch { listState.animateScrollToItem(i) } }, label = { Text("Jump to Today") }) }
+                        item {
+                            AssistChip(
+                                onClick = {
+                                    val nowYm = YearMonth.now()
+                                    if (selectedMonth != nowYm) {
+                                        selectedMonth = nowYm
+                                    } else if (itemsList.isNotEmpty()) {
+                                        val today = LocalDate.now().toString()
+                                        val i = itemsList.indexOfFirst { it.rawSortDate >= today }.coerceAtLeast(0)
+                                        scope.launch { listState.animateScrollToItem(i) }
+                                    }
+                                },
+                                label = { Text("📅 Today") }
+                            )
                         }
                     }
                     if (selectedTab != 0 && selectedTab != 5) {

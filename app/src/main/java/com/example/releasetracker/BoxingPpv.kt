@@ -155,17 +155,26 @@ fun BoxingEventCard(
                 }
             }
             Text(
-                text = "🥊 $cleanTitle",
+                text = if (isResult) "🏆 RESULT: $cleanTitle" else "🥊 MAIN EVENT: $cleanTitle",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.ExtraBold,
                 color = Color.White
             )
-            if (ev.undercard.isNotBlank()) {
+            val bouts = ev.undercard.split("•").map { it.trim() }.filter { it.isNotBlank() }
+            if (bouts.isNotEmpty()) {
                 Text(
-                    text = if (isResult) "Card Results: ${ev.undercard}" else "Undercard: ${ev.undercard}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFFCBD5E1)
+                    text = if (isResult) "🔥 Co-Main Result: ${bouts.first()}" else "🔥 CO-MAIN EVENT: ${bouts.first()}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color(0xFFFACC15)
                 )
+                if (bouts.size > 1) {
+                    Text(
+                        text = (if (isResult) "📋 Undercard Results: " else "📋 UNDERCARD: ") + bouts.drop(1).joinToString(" • "),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFFCBD5E1)
+                    )
+                }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text("📍 ${ev.venue}", style = MaterialTheme.typography.labelSmall, color = Color(0xFF38BDF8))
@@ -181,7 +190,7 @@ fun BoxingEventCard(
                     TextButton(onClick = onCalendar) {
                         Icon(Icons.Default.Notifications, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("Remind", style = MaterialTheme.typography.labelSmall)
+                        Text("Main Event Alert", style = MaterialTheme.typography.labelSmall)
                     }
                 }
                 TextButton(onClick = onShare) {
