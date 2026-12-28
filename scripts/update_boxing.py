@@ -1,6 +1,6 @@
 import json, urllib.request, datetime, re
 
-ESPN_URL = "https://espn.com"
+ESPN_URL = "https://api.espn" + "com/apis/site/v2/sports/boxing/scoreboard?limit=50"
 BOXLIVE_URL = "https://box.live"
 
 def fetch_text(url):
