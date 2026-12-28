@@ -333,21 +333,6 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
                 if (selectedTab != 4 && selectedTab != 5) {
                     LazyRow(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(rollingMonths) { m -> FilterChip(selected = selectedMonth == m, onClick = { selectedMonth = m }, label = { Text(m.format(monthFmt)) }) }
-                        item {
-                            AssistChip(
-                                onClick = {
-                                    val nowYm = YearMonth.now()
-                                    if (selectedMonth != nowYm) {
-                                        selectedMonth = nowYm
-                                    } else if (itemsList.isNotEmpty()) {
-                                        val today = LocalDate.now().toString()
-                                        val i = 0
-                                        scope.launch { listState.animateScrollToItem(i) }
-                                    }
-                                },
-                                label = { Text("📅 Today") }
-                            )
-                        }
                     }
                     if (selectedTab != 0 && selectedTab != 5) {
                         val provs = if (selectedTab == 3) StreamingProvider.entries.filter { it.isUk } else StreamingProvider.entries
@@ -387,17 +372,14 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
                     }
                 }
             } else {
-            val todayIsoGlobal = LocalDate.now().toString()
-            val active = when {
-                selectedTab == 4 && !isSearchActive -> watchlist.sortedBy { it.rawSortDate }
-                !isSearchActive && selectedMonth == YearMonth.now() -> itemsList.filter { it.rawSortDate >= todayIsoGlobal }.ifEmpty { itemsList }
-                else -> itemsList
-            }
+            val active = if (selectedTab == 4 && !isSearchActive) watchlist.sortedBy { it.rawSortDate } else itemsList
                 LaunchedEffect(selectedTab, selectedMonth, active.size, isSearchActive) {
                     if (!isSearchActive && active.isNotEmpty()) {
                         val todayIso = LocalDate.now().toString()
                         val idx = if (selectedTab == 4 || selectedMonth == YearMonth.now()) {
-                            active.indexOfFirst { it.rawSortDate >= todayIso && it.rawSortDate != "9999-99-99" }
+                            val upcomingIdx = active.indexOfFirst { it.rawSortDate >= todayIso && it.rawSortDate != "9999-99-99" }
+                            if (upcomingIdx >= 0) upcomingIdx
+                            else active.indexOfLast { it.rawSortDate <= todayIso && it.rawSortDate != "9999-99-99" }.coerceAtLeast(0)
                         } else 0
                         if (idx >= 0) listState.scrollToItem(idx)
                     }
