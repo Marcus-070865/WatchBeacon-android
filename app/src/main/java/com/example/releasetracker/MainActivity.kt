@@ -327,6 +327,7 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
     ) { pad ->
         Column(modifier = Modifier.fillMaxSize().padding(pad)) {
             if (!isSearchActive) {
+                AutoUpdateBanner()
                 ScrollableTabRow(selectedTabIndex = selectedTab, containerColor = MaterialTheme.colorScheme.surface, contentColor = MaterialTheme.colorScheme.primary, edgePadding = 8.dp) {
                     tabs.forEachIndexed { idx, t -> Tab(selected = selectedTab == idx, onClick = { if (idx == 4) requirePro("Watchlist") { selectedTab = idx; selectedProvider = StreamingProvider.ALL } else { selectedTab = idx; selectedProvider = StreamingProvider.ALL } }, text = { Text(if (idx == 4 && watchlist.isNotEmpty()) "$t (${watchlist.size})" else t, fontWeight = FontWeight.SemiBold) }) }
                 }
