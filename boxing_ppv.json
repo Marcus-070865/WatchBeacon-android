@@ -3,7 +3,7 @@
     {
       "id": 9010,
       "title": "Lindolfo Delgado vs. Arthur Biyarslanov (Vacant IBF Super Lightweight Title)",
-      "undercard": "Albert Gonzalez vs. Sebastian Hernandez Reyes • Top Rank Las Vegas Undercard",
+      "undercard": "Albert Gonzalez vs. Sebastian Hernandez Reyes \u2022 Top Rank Las Vegas Undercard",
       "date": "2027-01-17",
       "ukTime": "04:00 GMT (Early Sun AM)",
       "venue": "Fontainebleau Las Vegas, Nevada",
@@ -13,12 +13,12 @@
     {
       "id": 9005,
       "title": "Daniel Dubois vs. Joseph Parker (WBO World Heavyweight Title)",
-      "undercard": "Queensberry Retribution Co-Main • Manchester Undercard",
+      "undercard": "Queensberry Retribution Co-Main \u2022 Manchester Undercard",
       "date": "2027-01-30",
       "ukTime": "22:00 GMT",
       "venue": "Co-op Live, Manchester",
       "broadcaster": "DAZN PPV",
-      "ppvPrice": "£19.99 UK"
+      "ppvPrice": "\u00a319.99 UK"
     }
   ]
 }
