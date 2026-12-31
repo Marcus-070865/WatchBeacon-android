@@ -478,7 +478,7 @@ fun MediaDetailsSheet(item: MediaItem, apiKey: String, isSaved: Boolean, onToggl
         val mType = if (item.first_air_date != null && item.release_date == null) "tv" else "movie"
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             runCatching {
-                val u = "https://themoviedb.org{item.id}/external_ids?api_key=$apiKey"
+                val u = "https://api." + "themoviedb.org/3/$mType/${item.id}/external_ids?api_key=$apiKey"
                 val raw = java.net.URL(u).readText()
                 val id = org.json.JSONObject(raw).optString("imdb_id")
                 if (id.startsWith("tt")) imdbId = id
