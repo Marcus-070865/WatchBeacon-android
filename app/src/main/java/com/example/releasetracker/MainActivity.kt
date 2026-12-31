@@ -471,8 +471,20 @@ fun WeekendSpotlightBanner(items: List<MediaItem>, watchlist: List<MediaItem>, o
 fun MediaDetailsSheet(item: MediaItem, apiKey: String, isSaved: Boolean, onToggleSave: () -> Unit, onAddCalendar: () -> Unit, onShare: () -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     var trailerKey by remember(item.id) { mutableStateOf<String?>(null) }
+    var imdbId by remember(item.id) { mutableStateOf<String?>(null) }
     var loadingTrailer by remember(item.id) { mutableStateOf(true) }
 
+    LaunchedEffect(item.id) {
+        val mType = if (item.first_air_date != null && item.release_date == null) "tv" else "movie"
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                val u = "https://themoviedb.org{item.id}/external_ids?api_key=$apiKey"
+                val raw = java.net.URL(u).readText()
+                val id = org.json.JSONObject(raw).optString("imdb_id")
+                if (id.startsWith("tt")) imdbId = id
+            }
+        }
+    }
     LaunchedEffect(item.id) {
         val mType = if (item.first_air_date != null && item.release_date == null) "tv" else "movie"
         val cacheKey = "$mType-${item.id}"
@@ -497,10 +509,26 @@ fun MediaDetailsSheet(item: MediaItem, apiKey: String, isSaved: Boolean, onToggl
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
             Text(item.displayTitle, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = Color.White)
             Spacer(Modifier.height(6.dp))
-            if (item.first_air_date == null) {
-                Text("Cinema: ${item.displayDate}   •   Digital VOD: ${item.digitalDate ?: "TBA"}   •   Blu-ray: ${item.blurayDate ?: "TBA"}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            } else {
-                Text("Air Date: ${item.displayDate}   ${item.tvEpisodeLabel.orEmpty()}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                val dateLabel = if (item.first_air_date == null) {
+                    "Cinema: ${item.displayDate}  •  VOD: ${item.digitalDate ?: "TBA"}"
+                } else {
+                    "Air Date: ${item.displayDate}  ${item.tvEpisodeLabel.orEmpty()}".trim()
+                }
+                Text(dateLabel, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+                imdbId?.let { tt ->
+                    Surface(
+                        color = Color(0xFF1E293B),
+                        shape = RoundedCornerShape(6.dp),
+                        modifier = Modifier.clickable {
+                            val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("IMDb ID", tt))
+                            android.widget.Toast.makeText(context, "Copied $tt", android.widget.Toast.LENGTH_SHORT).show()
+                        }
+                    ) {
+                        Text(tt, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Color(0xFFFACC15))
+                    }
+                }
             }
             Spacer(Modifier.height(12.dp))
             Text(item.overview.ifBlank { "No synopsis available yet." }, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFE2E8F0))
