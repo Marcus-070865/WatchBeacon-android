@@ -19,7 +19,7 @@ jobs:
         env:
           K1: ${{ secrets.KEYSTORE_B64 }}
           K2: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
-          K3: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          K3: ${{ secrets.SIGNING_KEY }}
         run: |
           B64="${K1:-${K2:-$K3}}"
           if [ -n "$B64" ]; then
