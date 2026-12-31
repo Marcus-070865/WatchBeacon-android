@@ -4,6 +4,13 @@ ESPN_URL = "https://api.espn" + "com/apis/site/v2/sports/boxing/scoreboard?limit
 BOXLIVE_URL = "https://box.live"
 
 def fetch_text(url):
+    try:
+        return _fetch_raw(url)
+    except Exception as e:
+        print(f'Skipping {url}: {e}')
+        return ''
+
+def _fetch_raw(url):
     req = urllib.request.Request(url, headers={"User-Agent": "WatchBeacon-BoxingUpdater/1.0"})
     with urllib.request.urlopen(req, timeout=15) as r:
         return r.read().decode("utf-8", errors="ignore")
