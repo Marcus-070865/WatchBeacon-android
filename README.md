@@ -1,7 +1,7 @@
-# 🎬 WatchBeacon v1.3 — UK & US Cinema, VOD, TV & Boxing PPV Tracker
+# 🎬 WatchBeacon v1.8 — UK & US Cinema, VOD, TV & Boxing PPV Tracker
 
-![Latest Release](https://img.shields.io/github/v/release/Marcus-070865/release-calendar-android?style=for-the-badge&color=38BDF8)
-![Downloads](https://img.shields.io/github/downloads/Marcus-070865/release-calendar-android/total?style=for-the-badge&color=10B981)
+![Latest Release](https://img.shields.io/github/v/release/Marcus-070865/WatchBeacon-android?style=for-the-badge&color=38BDF8)
+![Downloads](https://img.shields.io/github/downloads/Marcus-070865/WatchBeacon-android/total?style=for-the-badge&color=10B981)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Ads](https://img.shields.io/badge/Ads-Zero%20%26%20Ad--Free-0F172A?style=for-the-badge)
 
@@ -11,9 +11,9 @@
 
 ## 📥 Direct APK Download & Automatic Updates
 
-* 👉 **[Download Latest WatchBeacon v1.3 APK (GitHub Releases)](https://github.com/Marcus-070865/release-calendar-android/releases/latest)**
-* 🔄 **[Add to Obtainium for Automatic Background Updates](https://obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Marcus-070865/release-calendar-android)** *(Recommended for sideloaders)*
-* 👉 **[View All Releases & Changelogs](https://github.com/Marcus-070865/release-calendar-android/releases)**
+* 👉 **[Download Latest WatchBeacon v1.8 APK (GitHub Releases)](https://github.com/Marcus-070865/WatchBeacon-android/releases/latest)**
+* 🔄 **[Add to Obtainium for Automatic Background Updates](https://obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Marcus-070865/WatchBeacon-android)** *(Recommended for sideloaders)*
+* 👉 **[View All Releases & Changelogs](https://github.com/Marcus-070865/WatchBeacon-android/releases)**
 
 ---
 
@@ -39,9 +39,13 @@ Try every Pro feature free for **7 days**—no account or credit card required. 
 
 ---
 
-## 📋 Release History (v1.0 → v1.3)
+## 📋 Release History (v1.0 → v1.8)
 
-* **v1.3 (Latest) — JSON Watchlist Backup/Restore, Obtainium Support & Build Flavors:** Added zero-permission Storage Access Framework (`watchbeacon_backup_v1.json`) watchlist export and merge-import with optional calendar alerts, a **Restore Pro Purchase** settings sheet, Obtainium auto-update support, and `github` / `play` Gradle flavors.
+- **v1.8 (Latest)** — **Automated 6-Hourly Boxing PPV Fight Card Sync:** Pulls confirmed full fight cards and ring-walk times directly into `boxing_ppv.json`.
+- **v1.7** — **Built-In In-App Release Updater:** Automatic GitHub Release update checking with a red `Update Available` banner and 1-tap APK installer.
+- **v1.6** — **Smart Current-Month & Release Auto-Scroll:** Starts on the current month by default and auto-scrolls UK Cinema releases directly to today or the latest release date.
+- **v1.4 – v1.5** — **Build & Flavor Polish:** Refined GitHub release APK packaging and Pro restore reliability.
+* **v1.3 — JSON Watchlist Backup/Restore, Obtainium Support & Build Flavors:** Added zero-permission Storage Access Framework (`watchbeacon_backup_v1.json`) watchlist export and merge-import with optional calendar alerts, a **Restore Pro Purchase** settings sheet, Obtainium auto-update support, and `github` / `play` Gradle flavors.
 * **v1.2 — Live Boxing PPV Tab & Pro UI Polish:** Added a dedicated Pro **Boxing PPV** tab with live fight cards, undercards, UK ring-walk times (`GMT/BST`), broadcasters (`DAZN PPV`, `Sky Sports` & `TNT Sports Box Office`), PPV pricing, and automatically hides the Buy Me a Coffee button once Pro is permanently unlocked.
 * **v1.1 — Watchlist, Trailers & Pro Unlock:** Added Personal Watchlist, Weekend Spotlight banner, 1-tap Calendar reminders, Official YouTube Trailers, formatted release sharing, and a 7-day free trial with a £3 one-time lifetime Pro unlock.
 * **v1.0 — Initial Release:** Fast, ad-free Android release calendar for UK & US Cinema, Digital VOD, and TV show premieres powered by TMDB with dark-mode Material 3 UI.
