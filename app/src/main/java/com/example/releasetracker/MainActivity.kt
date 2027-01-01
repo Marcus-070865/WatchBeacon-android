@@ -418,7 +418,7 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
         ProUnlockDialog(featureName = feat, onUnlocked = { isPro = true }, onDismiss = { lockedFeature = null })
     }
 
-    shareTarget?.let { target -> AlertDialog(onDismissRequest = { shareTarget = null }, title = { Text("Share ${target.displayTitle}") }, text = { OutlinedTextField(value = shareComment, onValueChange = { shareComment = it }, placeholder = { Text("Add optional comment...") }, modifier = Modifier.fillMaxWidth()) }, confirmButton = { TextButton(onClick = { val c = shareComment; shareTarget = null; WatchlistStore.shareRelease(context, target, c) }) { Text(if (shareComment.isBlank()) "Skip & Share" else "Share with Comment") } }, dismissButton = { TextButton(onClick = { shareTarget = null }) { Text("Cancel") } }) }
+    shareTarget?.let { target -> AlertDialog(onDismissRequest = { shareTarget = null }, title = { Text("Share ${target.displayTitle}") }, text = { OutlinedTextField(value = shareComment, onValueChange = { shareComment = it }, placeholder = { Text("Add optional comment...") }, modifier = Modifier.fillMaxWidth()) }, confirmButton = { TextButton(onClick = { val c = shareComment; shareTarget = null; shareRelease(context, target, c) }) { Text(if (shareComment.isBlank()) "Skip & Share" else "Share with Comment") } }, dismissButton = { TextButton(onClick = { shareTarget = null }) { Text("Cancel") } }) }
     selectedItem?.let { current ->
         MediaDetailsSheet(
             item = current,
