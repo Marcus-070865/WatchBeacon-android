@@ -51,7 +51,7 @@ fun shareRelease(context: Context, item: MediaItem, comment: String = "") {
     } else {
         "Air Date: ${item.displayDate} ${item.tvEpisodeLabel.orEmpty()}"
     }
-    val text = "${item.displayTitle}\n$dates\n\nTracked with WatchBeacon:\n$ghLink" + if (comment.isNotBlank()) "\n\n${comment.trim()}" else ""
+    val text = "${item.displayTitle}\n$dates\n\nTracked with WatchBeacon:\n$ghLink" + if (comment.isNotBlank()) "\n\n${comment.trim()}" else "" + if (comment.isNotBlank()) "\n\n${comment.trim()}" else ""
     context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, text)
