@@ -237,6 +237,8 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
     fun requirePro(n: String, a: () -> Unit) { if (TrialManager.hasProAccess(context)) a() else lockedFeature = n }
     var watchlist by remember { mutableStateOf(WatchlistStore.load(context)) }
     var selectedItem by remember { mutableStateOf<MediaItem?>(null) }
+    var shareTarget by remember { mutableStateOf<MediaItem?>(null) }
+    var shareComment by remember { mutableStateOf("") }
     var itemsList by remember { mutableStateOf<List<MediaItem>>(emptyList()) }
     var boxingEvents by remember { mutableStateOf(BoxingRepository.fallbackEvents) }
     var isLoading by remember { mutableStateOf(true) }
@@ -415,6 +417,8 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
     lockedFeature?.let { feat ->
         ProUnlockDialog(featureName = feat, onUnlocked = { isPro = true }, onDismiss = { lockedFeature = null })
     }
+
+    shareTarget?.let { target -> AlertDialog(onDismissRequest = { shareTarget = null }, title = { Text("Share ${target.displayTitle}") }, text = { OutlinedTextField(value = shareComment, onValueChange = { shareComment = it }, placeholder = { Text("Add optional comment...") }, modifier = Modifier.fillMaxWidth()) }, confirmButton = { TextButton(onClick = { val c = shareComment; shareTarget = null; WatchlistStore.shareRelease(context, target, c) }) { Text(if (shareComment.isBlank()) "Skip & Share" else "Share with Comment") } }, dismissButton = { TextButton(onClick = { shareTarget = null }) { Text("Cancel") } }) }
     selectedItem?.let { current ->
         MediaDetailsSheet(
             item = current,

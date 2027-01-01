@@ -44,14 +44,14 @@ object WatchlistStore {
     }
 }
 
-fun shareRelease(context: Context, item: MediaItem) {
+fun shareRelease(context: Context, item: MediaItem, comment: String = "") {
     val ghLink = "GitHub: Marcus-070865 / WatchBeacon-android • Downloader Code: 4901798"
     val dates = if (item.first_air_date == null) {
         "Cinema: ${item.displayDate} | Digital VOD: ${item.digitalDate ?: "TBA"} | Blu-ray: ${item.blurayDate ?: "TBA"}"
     } else {
         "Air Date: ${item.displayDate} ${item.tvEpisodeLabel.orEmpty()}"
     }
-    val text = "${item.displayTitle}\n$dates\n\nTracked with WatchBeacon:\n$ghLink"
+    val text = "${item.displayTitle}\n$dates\n\nTracked with WatchBeacon:\n$ghLink" + if (comment.isNotBlank()) "\n\n${comment.trim()}" else ""
     context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, text)
