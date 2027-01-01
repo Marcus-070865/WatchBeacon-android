@@ -528,7 +528,10 @@ fun MediaDetailsSheet(item: MediaItem, apiKey: String, isSaved: Boolean, onToggl
             Spacer(Modifier.height(12.dp))
             Text(item.overview.ifBlank { "No synopsis available yet." }, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFE2E8F0))
             Spacer(Modifier.height(16.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            var shareNote by remember(item.id) { mutableStateOf("") }
+        OutlinedTextField(value = shareNote, onValueChange = { shareNote = it }, placeholder = { Text("Add optional share comment...") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(10.dp))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Button(
                     onClick = {
                         trailerKey?.let { key ->
@@ -545,7 +548,7 @@ fun MediaDetailsSheet(item: MediaItem, apiKey: String, isSaved: Boolean, onToggl
                     Text(if (loadingTrailer) "Finding..." else if (trailerKey != null) "Watch Trailer" else "No Trailer", maxLines = 1, softWrap = false)
                 }
                 FilledTonalIconButton(onClick = onAddCalendar) { Icon(Icons.Default.EventAvailable, contentDescription = "Calendar") }
-                FilledTonalIconButton(onClick = onShare) { Icon(Icons.Default.Share, contentDescription = "Share") }
+                FilledTonalIconButton(onClick = { shareRelease(context, item, shareNote) }) { Icon(Icons.Default.Share, contentDescription = "Share") }
                 FilledTonalIconButton(onClick = onToggleSave) { Icon(if (isSaved) Icons.Default.Star else Icons.Outlined.StarBorder, contentDescription = "Save") }
             }
             Spacer(Modifier.height(24.dp))
