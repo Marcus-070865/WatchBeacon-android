@@ -474,16 +474,14 @@ fun MediaDetailsSheet(item: MediaItem, apiKey: String, isSaved: Boolean, onToggl
     var imdbId by remember(item.id) { mutableStateOf<String?>(null) }
     var loadingTrailer by remember(item.id) { mutableStateOf(true) }
 
-    LaunchedEffect(item.id) {
-        val mType = if (item.first_air_date != null && item.release_date == null) "tv" else "movie"
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching {
-                val u = "https://api." + "themoviedb.org/3/$mType/${item.id}/external_ids?api_key=$apiKey"
-                val raw = java.net.URL(u).readText()
-                val id = org.json.JSONObject(raw).optString("imdb_id")
-                if (id.startsWith("tt")) imdbId = id
-            }
-        }
+    LaunchedEffect(item.id, item.displayTitle) {
+        val mType = if (item.media_type == "tv" || (item.first_air_date != null && item.release_date == null)) "tv" else "movie"
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching {
+            val h = "https://api." + "themoviedb.org/3"
+            var f = if (item.id > 0) org.json.JSONObject(java.net.URL("$h/$mType/${item.id}/external_ids?api_key=$apiKey").readText()).optString("imdb_id") else ""
+            if (!f.startsWith("tt")) { val arr = org.json.JSONObject(java.net.URL("$h/search/$mType?api_key=$apiKey&query=${java.net.URLEncoder.encode(item.displayTitle, "UTF-8")}").readText()).optJSONArray("results"); val tid = if (arr != null && arr.length() > 0) arr.getJSONObject(0).optInt("id", 0) else 0; if (tid > 0) f = org.json.JSONObject(java.net.URL("$h/$mType/$tid/external_ids?api_key=$apiKey").readText()).optString("imdb_id") }
+            if (f.startsWith("tt")) imdbId = f
+        } }
     }
     LaunchedEffect(item.id) {
         val mType = if (item.first_air_date != null && item.release_date == null) "tv" else "movie"
@@ -516,19 +514,12 @@ fun MediaDetailsSheet(item: MediaItem, apiKey: String, isSaved: Boolean, onToggl
                     "Air Date: ${item.displayDate}  ${item.tvEpisodeLabel.orEmpty()}".trim()
                 }
                 Text(dateLabel, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
-                imdbId?.let { tt ->
-                    Surface(
-                        color = Color(0xFF1E293B),
-                        shape = RoundedCornerShape(6.dp),
-                        modifier = Modifier.clickable {
-                            val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                            cm.setPrimaryClip(android.content.ClipData.newPlainText("IMDb ID", tt))
-                            android.widget.Toast.makeText(context, "Copied $tt", android.widget.Toast.LENGTH_SHORT).show()
-                        }
-                    ) {
-                        Text(tt, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Color(0xFFFACC15))
-                    }
-                }
+        val imdbLabel = imdbId?.let { "↗ $it" } ?: "↗ IMDb"
+        Surface(color = Color(0xFF1E293B), shape = RoundedCornerShape(6.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFACC15).copy(alpha = 0.65f)), modifier = Modifier.clickable {
+            val b = "https://www." + "imdb" + ".com"
+            val u = imdbId?.let { "$b/title/$it/" } ?: "$b/find/?q=${java.net.URLEncoder.encode(item.displayTitle, "UTF-8")}"
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u)))
+        }) { Text(imdbLabel, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Color(0xFFFACC15)) }
             }
             Spacer(Modifier.height(12.dp))
             Text(item.overview.ifBlank { "No synopsis available yet." }, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFE2E8F0))
