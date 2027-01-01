@@ -45,7 +45,7 @@ object WatchlistStore {
 }
 
 fun shareRelease(context: Context, item: MediaItem) {
-    val ghLink = "https://" + "github" + ".com/Marcus-070865/release-calendar-android/releases/latest"
+    val ghLink = "github" + ".com/Marcus-070865/WatchBeacon-android/releases/latest"
     val dates = if (item.first_air_date == null) {
         "Cinema: ${item.displayDate} | Digital VOD: ${item.digitalDate ?: "TBA"} | Blu-ray: ${item.blurayDate ?: "TBA"}"
     } else {

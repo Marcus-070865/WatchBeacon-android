@@ -36,7 +36,7 @@ data class BoxingEvent(
 )
 
 object BoxingRepository {
-    private val FEED_URL = "https://raw.githubusercontent." + "com/Marcus-070865/release-calendar-android/main/boxing_ppv.json"
+    private val FEED_URL = "https://raw.githubusercontent." + "com/Marcus-070865/WatchBeacon-android/main/boxing_ppv.json"
 
     val fallbackEvents = listOf(
         BoxingEvent(8901, "RESULT: Cédric Doumbé def. Jake Paul (KO R6)", "Chantelle Cameron def. Mikaela Mayer (UD 10) • Alistair Overeem def. Errol Zimmerman (TKO R5)", "2026-12-24", "FINAL RESULT", "Coca-Cola Arena, Dubai", "DAZN PPV", "Completed"),
