@@ -35,6 +35,6 @@ jobs:
       - name: Publish Release APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.10
-          name: WatchBeacon v1.10
+          tag_name: v1.11
+          name: WatchBeacon v1.11
           files: app/build/outputs/apk/github/release/*.apk
