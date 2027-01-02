@@ -89,7 +89,7 @@ fun AutoUpdateBanner() {
 
     release?.let { info ->
         Surface(
-            color = Color(0xFF065F46),
+            color = Color(0xFFDC2626),
             shape = RoundedCornerShape(10.dp),
             modifier = Modifier
                 .fillMaxWidth()
@@ -104,8 +104,8 @@ fun AutoUpdateBanner() {
         ) {
             Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
-                    if (installing) "⏳ Downloading WatchBeacon v${info.version}..." else "✨ Update Available (v${info.version}) — Tap to Install",
-                    color = Color(0xFF34D399),
+                    if (installing) "⏳ Downloading WatchBeacon v${info.version}..." else "🔴 Update Available (v${info.version}) — Tap to Install",
+                    color = Color(0xFFFFFFFF),
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.labelMedium
                 )
