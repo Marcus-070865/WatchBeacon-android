@@ -1,4 +1,4 @@
-# 🎬 WatchBeacon v1.17 — UK & US Cinema, VOD, TV & Boxing PPV Tracker
+# 🎬 WatchBeacon v1.18 — UK & US Cinema, VOD, TV & Boxing PPV Tracker
 
 ![Latest Release](https://img.shields.io/github/v/release/Marcus-070865/WatchBeacon-android?style=for-the-badge&color=38BDF8)
 ![Downloads](https://img.shields.io/github/downloads/Marcus-070865/WatchBeacon-android/total?style=for-the-badge&color=10B981)
@@ -11,7 +11,7 @@
 
 ## 📥 Direct APK Download & Automatic Updates
 
-* 👉 **[Download Latest WatchBeacon v1.17 APK (GitHub Releases)](https://github.com/Marcus-070865/WatchBeacon-android/releases/latest)**
+* 👉 **[Download Latest WatchBeacon v1.18 APK (GitHub Releases)](https://github.com/Marcus-070865/WatchBeacon-android/releases/latest)**
 * 🔄 **[Add to Obtainium for Automatic Background Updates](https://obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Marcus-070865/WatchBeacon-android)** *(Recommended for sideloaders)*
 * 👉 **[View All Releases & Changelogs](https://github.com/Marcus-070865/WatchBeacon-android/releases)**
 
@@ -39,9 +39,9 @@ Try every Pro feature free for **7 days**—no account or credit card required. 
 
 ---
 
-## 📋 Release History (v1.0 → v1.17)
+## 📋 Release History (v1.0 → v1.18)
 
-- **v1.17 (Latest)** — **Automated 6-Hourly Boxing PPV Fight Card Sync:** Pulls confirmed full fight cards and ring-walk times directly into `boxing_ppv.json`.
+- **v1.18 (Latest)** — **Automated 6-Hourly Boxing PPV Fight Card Sync:** Pulls confirmed full fight cards and ring-walk times directly into `boxing_ppv.json`.
 - **v1.7** — **Built-In In-App Release Updater:** Automatic GitHub Release update checking with a red `Update Available` banner and 1-tap APK installer.
 - **v1.6** — **Smart Current-Month & Release Auto-Scroll:** Starts on the current month by default and auto-scrolls UK Cinema releases directly to today or the latest release date.
 - **v1.4 – v1.5** — **Build & Flavor Polish:** Refined GitHub release APK packaging and Pro restore reliability.

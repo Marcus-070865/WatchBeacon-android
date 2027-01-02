@@ -393,7 +393,7 @@ fun ReleaseCalendarApp(initialSessionId: String? = null) {
                     active.isEmpty() -> Text(if (selectedTab == 4) "Tap the star on any movie or TV show to save it here." else "No releases found.", color = Color.LightGray, modifier = Modifier.align(Alignment.Center).padding(16.dp))
                     else -> LazyColumn(state = listState, contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         items(active, key = { "${it.id}-${it.displayTitle}" }) { item ->
-                            MediaReleaseCard(item = item, showAllFormats = selectedTab == 0 || selectedTab == 4 || isSearchActive, isSaved = watchlist.any { it.id == item.id && it.displayTitle == item.displayTitle }, onToggleSave = { requirePro("Watchlist") { watchlist = WatchlistStore.toggle(context, item); WatchlistNotificationPrefs.triggerImmediateCheck(context) } }, onAddCalendar = { requirePro("Calendar Reminders") { WatchlistStore.addToCalendar(context, item) } }, onShare = { requirePro("Release Sharing") { shareRelease(context, item) } }, onOpenDetails = { selectedItem = item })
+                            MediaReleaseCard(item = item, showAllFormats = selectedTab == 0 || selectedTab == 4 || isSearchActive, isSaved = watchlist.any { it.id == item.id && it.displayTitle == item.displayTitle }, onToggleSave = { requirePro("Watchlist") { watchlist = WatchlistStore.toggle(context, item); WatchlistNotificationPrefs.triggerImmediateCheck(context) } }, onAddCalendar = { requirePro("Calendar Reminders") { WatchlistStore.addToCalendar(context, item) } }, onShare = { requirePro("Release Sharing") { selectedItem = item } }, onOpenDetails = { selectedItem = item })
                         }
                     }
                 }
@@ -529,7 +529,7 @@ fun MediaDetailsSheet(item: MediaItem, apiKey: String, isSaved: Boolean, onToggl
             Text(item.overview.ifBlank { "No synopsis available yet." }, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFE2E8F0))
             Spacer(Modifier.height(16.dp))
             var shareNote by remember(item.id) { mutableStateOf("") }
-        OutlinedTextField(value = shareNote, onValueChange = { shareNote = it }, placeholder = { Text("Add optional share comment...") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = shareNote, onValueChange = { shareNote = it }, label = { Text("💬 Optional Share Comment", color = Color(0xFF38BDF8)) }, placeholder = { Text("Type a note before sharing...") }, singleLine = true, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Color(0xFF38BDF8), unfocusedBorderColor = Color(0xFF38BDF8).copy(alpha = 0.6f), focusedContainerColor = Color(0xFF0F172A), unfocusedContainerColor = Color(0xFF0F172A)), modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(10.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Button(
